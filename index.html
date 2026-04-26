@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>powergrid-price-notifier — negative power-price alerts</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main>
+    <h1>powergrid-price-notifier</h1>
+    <p class="tagline">Browser notifications when day-ahead grid power prices flip negative — and when they flip back.</p>
+
+    <section class="panel">
+      <h2>Status</h2>
+      <div class="status-grid">
+        <div class="stat">
+          <span class="label">Current price</span>
+          <span class="value" id="current-price">—</span>
+        </div>
+        <div class="stat">
+          <span class="label">Next notification</span>
+          <span class="value" id="next-fire">—</span>
+        </div>
+        <div class="stat">
+          <span class="label">Notifications</span>
+          <span class="value" id="perm-state">—</span>
+        </div>
+        <div class="stat" style="grid-column:1/-1">
+          <span class="label">Fetch status</span>
+          <span class="value" id="fetch-status" style="font-size:0.9rem">—</span>
+        </div>
+      </div>
+      <div style="margin-top:12px">
+        <button type="button" id="enable-notif">Enable notifications</button>
+        <button type="button" id="test-notif" class="secondary">Test notification</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Settings</h2>
+      <form id="settings-form">
+        <div class="row">
+          <label for="zone">Bidding zone</label>
+          <select id="zone"></select>
+        </div>
+        <div class="row">
+          <label for="resolution">Price resolution</label>
+          <select id="resolution">
+            <option value="15min">15-minute</option>
+            <option value="hourly">Hourly</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="corsProxy">CORS proxy</label>
+          <input type="text" id="corsProxy" style="flex:1;min-width:200px" placeholder="leave blank for direct fetch" />
+        </div>
+        <div class="row" style="margin-top:-4px">
+          <span style="color:var(--muted);font-size:0.78rem;margin-left:118px">
+            energy-charts.info blocks browser CORS. Default proxy required; trusts the proxy operator with your zone queries.
+          </span>
+        </div>
+
+        <fieldset>
+          <legend>Going negative</legend>
+          <div class="row">
+            <label><input type="checkbox" id="enterNeg-enabled" /> Enabled</label>
+          </div>
+          <div class="row">
+            <label for="enterNeg-offset">Notify</label>
+            <input type="number" id="enterNeg-offset" min="0" />
+            <select id="enterNeg-unit">
+              <option value="min">minutes</option>
+              <option value="hr">hours</option>
+            </select>
+            <select id="enterNeg-when">
+              <option value="before">before</option>
+              <option value="after">after</option>
+            </select>
+            <span style="color:var(--muted)">the flip</span>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Returning to positive</legend>
+          <div class="row">
+            <label><input type="checkbox" id="exitNeg-enabled" /> Enabled</label>
+          </div>
+          <div class="row">
+            <label for="exitNeg-offset">Notify</label>
+            <input type="number" id="exitNeg-offset" min="0" />
+            <select id="exitNeg-unit">
+              <option value="min">minutes</option>
+              <option value="hr">hours</option>
+            </select>
+            <select id="exitNeg-when">
+              <option value="before">before</option>
+              <option value="after">after</option>
+            </select>
+            <span style="color:var(--muted)">the flip</span>
+          </div>
+        </fieldset>
+
+        <div class="row">
+          <button type="submit">Save</button>
+          <button type="button" id="reset-btn" class="secondary">Reset to defaults</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Upcoming sign-flips</h2>
+      <ul class="transitions" id="transitions"></ul>
+    </section>
+
+    <footer>
+      Price data: <a href="https://api.energy-charts.info/" target="_blank" rel="noopener">energy-charts.info</a> (Fraunhofer ISE / SMARD.de, CC BY 4.0).
+      Source: <a href="https://github.com/indyjonesnl/powergrid-price-notifier" target="_blank" rel="noopener">github.com/indyjonesnl/powergrid-price-notifier</a>. Keep this tab open to receive notifications.
+    </footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
